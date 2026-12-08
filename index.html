@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -35,7 +34,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 16px 5%;
@@ -50,12 +49,6 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
     }
 
     .cart-btn {
@@ -87,7 +80,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 56px 20px 36px;
+      padding: 52px 20px 36px;
       background: #fff;
       border-bottom: 1px solid var(--border);
     }
@@ -108,13 +101,12 @@
     }
 
     .hero p.desc {
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 24px;
       color: var(--muted);
       font-size: 0.95rem;
     }
 
-    /* Filter Bar */
     .filters {
       display: flex;
       justify-content: center;
@@ -168,7 +160,7 @@
     .img-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 3 / 4;
       background: #efefef;
       overflow: hidden;
     }
@@ -177,32 +169,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
       transition: transform 0.4s ease;
     }
 
     .card:hover .img-box img {
-      transform: scale(1.03);
-    }
-
-    .img-fallback {
-      width: 100%;
-      height: 100%;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ece9e6, #ffffff);
-      color: #555;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .img-fallback span {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-      color: #111;
+      transform: scale(1.04);
     }
 
     .look-badge {
@@ -327,7 +300,7 @@
       opacity: 0.85;
     }
 
-    /* Modal Chi tiết từng món */
+    /* Modal Chi tiết */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -520,18 +493,16 @@
 
   <header>
     <div class="logo">ATELIER VOGUE</div>
-    <div class="nav-actions">
-      <button class="cart-btn" onclick="toggleCart(true)">
-        Giỏ hàng <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
+    <button class="cart-btn" onclick="toggleCart(true)">
+      Giỏ hàng <span class="cart-count" id="cartCount">0</span>
+    </button>
   </header>
 
   <section class="hero">
     <p class="subtitle">Runway Collection 2026</p>
     <h1>Bộ Sưu Tập Thiết Kế Cao Cấp</h1>
     <p class="desc">
-      Tuyển chọn 10 thiết kế sàn diễn đẳng cấp theo thứ tự từ Mẫu 01 đến Mẫu 10. Bạn có thể mua lẻ từng món hoặc chọn Combo Full Set với mức giá ưu đãi.
+      Đầy đủ 10 mẫu thiết kế lần lượt từ Mẫu 01 đến Mẫu 10. Bạn có thể xem chi tiết giá từng món hoặc mua trọn bộ Full Set với giá ưu đãi.
     </p>
     <div class="filters">
       <button class="filter-btn active" onclick="filterProducts('all', this)">Tất cả (10 Mẫu)</button>
@@ -591,8 +562,8 @@
         category: "nam",
         categoryLabel: "Nam • Smart Casual",
         title: "Set Đồ Thư Viện Cổ Điển",
-        desc: "Áo khoác dạ Tweed đen kẻ ô vuông trắng phối sơ mi xanh nhạt và quần âu ống suông.",
-        image: "anh1.jpg",
+        desc: "Áo khoác dạ Tweed kẻ ô phối sơ mi xanh nhạt và quần âu ống suông thanh lịch.",
+        image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
         comboPrice: 9500000,
         sizes: ["S", "M", "L", "XL"],
         items: [
@@ -607,10 +578,10 @@
         id: 2,
         look: "MẪU 02",
         category: "nam",
-        categoryLabel: "Nam • Luxury Velvet",
+        categoryLabel: "Nam • Luxury Tailoring",
         title: "Bộ Suit Nhung Đỏ Rượu Đính Đá",
-        desc: "Suit nhung burgundy đính hạt lấp lánh li ti kết hợp áo sơ mi lụa cam san hô sang trọng.",
-        image: "anh2.jpg",
+        desc: "Suit nhung sang trọng đính hạt lấp lánh li ti kết hợp áo sơ mi lụa cao cấp.",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
         comboPrice: 14500000,
         sizes: ["M", "L", "XL"],
         items: [
@@ -624,10 +595,10 @@
         id: 3,
         look: "MẪU 03",
         category: "nam",
-        categoryLabel: "Nam • Tailoring",
+        categoryLabel: "Nam • Formal Blazer",
         title: "Bộ Suit Đỏ Đô Thêu Cầu Vai",
-        desc: "Blazer đỏ đô thêu họa tiết tối màu ở vai, sơ mi trắng viền hoa văn cùng clutch da đen.",
-        image: "anh3.jpg",
+        desc: "Blazer dáng chuẩn thêu họa tiết tinh xảo ở cầu vai, phối sơ mi trắng và clutch da đen.",
+        image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7",
         comboPrice: 13500000,
         sizes: ["S", "M", "L"],
         items: [
@@ -643,8 +614,8 @@
         category: "nam",
         categoryLabel: "Nam • Minimalist",
         title: "Bộ Suit Cổ Tàu Xám Ghi",
-        desc: "Thiết kế áo vest cổ tàu 4 cúc vải len dệt xám kèm khăn túi xanh rêu tinh tế.",
-        image: "anh4.jpg",
+        desc: "Thiết kế áo vest tối giản vải len dệt phối áo trong gọn gàng và quần tây đứng dáng.",
+        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
         comboPrice: 10800000,
         sizes: ["S", "M", "L", "XL"],
         items: [
@@ -660,8 +631,8 @@
         category: "nam",
         categoryLabel: "Nam • Outerwear",
         title: "Áo Măng Tô Dáng Dài Kẻ Caro",
-        desc: "Trench coat Glen Plaid xám trắng thắt đai eo lịch lãm phối sơ mi xám tro và quần âu đen.",
-        image: "anh5.jpg",
+        desc: "Áo khoác dáng dài lịch lãm phối áo trong xám tro và quần âu đen dáng rộng.",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800",
         comboPrice: 13600000,
         sizes: ["M", "L", "XL"],
         items: [
@@ -677,8 +648,8 @@
         category: "nu",
         categoryLabel: "Nữ • Overcoat",
         title: "Áo Khoác Nữ Kẻ Caro Đai Dài",
-        desc: "Áo khoác dạ dáng dài kẻ đen trắng nổi bật với phần đai thắt thướt tha và bốt cao cổ.",
-        image: "anh6.jpg",
+        desc: "Áo khoác dạ nữ dáng dài nổi bật với phần đai thắt thanh lịch kết hợp bốt cao cổ.",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop",
         comboPrice: 12900000,
         sizes: ["XS", "S", "M", "L"],
         items: [
@@ -693,8 +664,8 @@
         category: "nu",
         categoryLabel: "Nữ • Street Chic",
         title: "Set Len Dệt Kim & Quần Suông Kẻ",
-        desc: "Áo len dệt kim dày họa tiết đen trắng cổ đổ kết hợp quần suông kẻ nâu kem năng động.",
-        image: "anh7.jpg",
+        desc: "Áo len dệt kim dày dặn kết hợp quần ống suông kẻ caro và túi đeo vai năng động.",
+        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop",
         comboPrice: 5700000,
         sizes: ["S", "M", "L"],
         items: [
@@ -710,8 +681,8 @@
         category: "nam",
         categoryLabel: "Nam • Preppy Streetwear",
         title: "Set Preppy Kenzo 1970",
-        desc: "Áo khoác bóng chày Varsity thêu chữ nổi kết hợp suit kẻ sọc dọc và mũ nồi đen cá tính.",
-        image: "anh8.jpg",
+        desc: "Áo khoác bóng chày Varsity cá tính kết hợp sơ mi, quần kẻ sọc và mũ nồi đen.",
+        image: "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=800&q=80",
         comboPrice: 13200000,
         sizes: ["S", "M", "L", "XL"],
         items: [
@@ -727,8 +698,8 @@
         category: "runway",
         categoryLabel: "Runway • Haute Couture",
         title: "Thiết Kế Phối Hoa 3D Avant-Garde",
-        desc: "Blazer xám tweed đính cánh hoa 3D hồng phấn phối chân váy midi vàng kem và túi khối cầu.",
-        image: "anh9.jpg",
+        desc: "Trang phục trình diễn phối sắc vàng nổi bật cùng blazer đính kết 3D nghệ thuật.",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop",
         comboPrice: 19800000,
         sizes: ["S", "M", "L"],
         items: [
@@ -745,8 +716,8 @@
         category: "runway",
         categoryLabel: "Runway • Ethnic Modern",
         title: "Set Trình Diễn Cách Tân Thổ Cẩm",
-        desc: "Áo choàng lệch vai thổ cẩm đen tua rua đỏ rực phối quần ống loe xẻ tà viền chỉ đỏ.",
-        image: "anh10.jpg",
+        desc: "Thiết kế cảm hứng truyền thống kết hợp chi tiết dệt thổ cẩm sắc đỏ và phom dáng hiện đại.",
+        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1920&q=80",
         comboPrice: 7900000,
         sizes: ["S", "M", "L", "XL"],
         items: [
@@ -761,22 +732,19 @@
     products.forEach(p => selectedSizes[p.id] = p.sizes[0]);
 
     let cart = [];
+    let currentFilter = 'all';
 
     const formatVND = (num) => num.toLocaleString('vi-VN') + '₫';
 
-    function renderProducts(filter = 'all') {
+    function renderProducts(filter = currentFilter) {
+      currentFilter = filter;
       const grid = document.getElementById('productGrid');
       const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
 
       grid.innerHTML = filtered.map(p => `
         <div class="card">
           <div class="img-box">
-            <img src="${p.image}" alt="${p.title}"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="img-fallback">
-              <span>${p.look}</span>
-              <small>Đặt file ảnh tên <b>${p.image}</b><br>cùng thư mục với file HTML</small>
-            </div>
+            <img src="${p.image}" alt="${p.title}" loading="lazy" />
             <div class="look-badge">${p.look}</div>
           </div>
           <div class="card-body">
@@ -845,25 +813,20 @@
     function addSetToCart(id) {
       const p = products.find(item => item.id === id);
       const size = selectedSizes[id];
-      const key = `set-${id}-${size}`;
-      addToCart(key, `${p.look} - Full Set: ${p.title}`, size, p.comboPrice);
+      addToCart(`set-${id}-${size}`, `${p.look} - Full Set: ${p.title}`, size, p.comboPrice);
     }
 
     function addItemToCart(productId, itemIdx) {
       const p = products.find(item => item.id === productId);
       const item = p.items[itemIdx];
       const size = selectedSizes[productId];
-      const key = `item-${productId}-${itemIdx}-${size}`;
-      addToCart(key, `${p.look} - ${item.name}`, size, item.price);
+      addToCart(`item-${productId}-${itemIdx}-${size}`, `${p.look} - ${item.name}`, size, item.price);
     }
 
     function addToCart(key, name, size, price) {
       const existing = cart.find(c => c.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ key, name, size, price, qty: 1 });
-      }
+      if (existing) existing.qty += 1;
+      else cart.push({ key, name, size, price, qty: 1 });
       updateCartUI();
       toggleCart(true);
     }
@@ -872,9 +835,7 @@
       const item = cart.find(c => c.key === key);
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(c => c.key !== key);
-      }
+      if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
       updateCartUI();
     }
 
