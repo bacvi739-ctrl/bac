@@ -3,887 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER VOGUE — Cửa Hàng Thời Trang Runway</title>
+  <title>ATELIER VOGUE — Shop Quần Áo Runway</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #fafafa;
-      --card: #ffffff;
-      --text: #141414;
-      --muted: #666666;
-      --border: #e5e5e5;
-      --accent: #8b1e24;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .cart-btn {
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: opacity 0.2s;
-    }
-
-    .cart-btn:hover {
-      opacity: 0.85;
-    }
-
-    .cart-count {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 52px 20px 36px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero p.subtitle {
-      font-size: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 500;
-      margin-bottom: 14px;
-    }
-
-    .hero p.desc {
-      max-width: 640px;
-      margin: 0 auto 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .filters {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .filter-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 8px 18px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: var(--text);
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    /* Product Grid */
-    .container {
-      max-width: 1320px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 28px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
-    }
-
-    .img-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: #efefef;
-      overflow: hidden;
-    }
-
-    .img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .card:hover .img-box img {
-      transform: scale(1.04);
-    }
-
-    .look-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(20, 20, 20, 0.85);
-      color: #fff;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      padding: 4px 10px;
-      text-transform: uppercase;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-category {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.12rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .card-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #f0f0f0;
-    }
-
-    .price-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .price-value {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .size-row {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .size-opt {
-      flex: 1;
-      border: 1px solid var(--border);
-      background: #fff;
-      padding: 5px 0;
-      font-size: 0.78rem;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .size-opt.selected {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-detail {
-      flex: 1;
-      background: #fff;
-      border: 1px solid var(--text);
-      color: var(--text);
-      padding: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-detail:hover {
-      background: #f3f3f3;
-    }
-
-    .btn-add {
-      flex: 1.3;
-      background: var(--text);
-      border: 1px solid var(--text);
-      color: #fff;
-      padding: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .btn-add:hover {
-      opacity: 0.85;
-    }
-
-    /* Modal Chi tiết */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 20px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      background: #fff;
-      max-width: 560px;
-      width: 100%;
-      padding: 28px;
-      position: relative;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .modal h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      margin-bottom: 16px;
-      padding-right: 28px;
-    }
-
-    .item-list {
-      list-style: none;
-      margin-bottom: 18px;
-    }
-
-    .item-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #f0f0f0;
-      font-size: 0.9rem;
-      gap: 12px;
-    }
-
-    .item-list li button {
-      background: #f4f4f4;
-      border: 1px solid #ddd;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .item-list li button:hover {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    /* Cart Drawer */
-    .cart-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      display: none;
-      justify-content: flex-end;
-      z-index: 300;
-    }
-
-    .cart-overlay.open {
-      display: flex;
-    }
-
-    .cart-drawer {
-      background: #fff;
-      width: 100%;
-      max-width: 400px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      padding: 24px;
-    }
-
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cart-header h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 0;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #f2f2f2;
-      gap: 10px;
-    }
-
-    .cart-item-info h4 {
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-    }
-
-    .cart-item-info p {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .cart-qty {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-qty button {
-      width: 24px;
-      height: 24px;
-      border: 1px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .cart-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-    }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .checkout-btn {
-      width: 100%;
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 14px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .checkout-btn:hover {
-      opacity: 0.9;
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px 20px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 60px;
-    }
+    :root { --bg:#fafafa; --card:#fff; --text:#141414; --muted:#666; --border:#e5e5e5; --accent:#8b1e24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .setup-bar { background:#181818; color:#fff; padding:12px 5%; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-size:0.85rem; }
+    .setup-bar button { background:#fff; color:#111; border:none; padding:8px 14px; font-weight:600; cursor:pointer; border-radius:3px; }
+    .setup-bar button.primary { background:#c93038; color:#fff; }
+    header { position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.96); border-bottom:1px solid var(--border); padding:16px 5%; display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; letter-spacing:2px; }
+    .cart-btn { background:var(--text); color:#fff; border:none; padding:10px 18px; cursor:pointer; display:flex; align-items:center; gap:8px; }
+    .cart-count { background:var(--accent); color:#fff; font-size:0.75rem; padding:2px 7px; border-radius:99px; }
+    .hero { text-align:center; padding:44px 20px 30px; background:#fff; border-bottom:1px solid var(--border); }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:2.3rem; margin-bottom:10px; }
+    .hero p { color:var(--muted); max-width:620px; margin:0 auto; }
+    .container { max-width:1320px; margin:36px auto; padding:0 20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:24px; }
+    .card { background:var(--card); border:1px solid var(--border); display:flex; flex-direction:column; }
+    .img-box { position:relative; width:100%; aspect-ratio:2/3; background:#eee; overflow:hidden; }
+    .img-box img { width:100%; height:100%; object-fit:cover; display:block; }
+    .img-fallback { width:100%; height:100%; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; color:#555; background:#f0efed; }
+    .badge { position:absolute; top:10px; left:10px; background:rgba(0,0,0,0.85); color:#fff; font-size:0.72rem; padding:4px 10px; letter-spacing:1px; }
+    .pick-btn { position:absolute; bottom:10px; right:10px; background:#fff; border:1px solid #ccc; padding:5px 10px; font-size:0.75rem; cursor:pointer; }
+    .card-body { padding:16px; display:flex; flex-direction:column; flex:1; }
+    .card-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; margin-bottom:6px; }
+    .card-desc { font-size:0.84rem; color:var(--muted); margin-bottom:12px; flex:1; }
+    .price-row { display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid #f0f0f0; margin-bottom:12px; }
+    .price-val { font-size:1.08rem; font-weight:700; color:var(--accent); }
+    .btn-add { width:100%; background:var(--text); color:#fff; border:none; padding:10px; cursor:pointer; font-weight:500; }
+    .cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; justify-content:flex-end; z-index:300; }
+    .cart-overlay.open { display:flex; }
+    .cart-drawer { background:#fff; width:100%; max-width:390px; height:100%; padding:24px; display:flex; flex-direction:column; }
+    .cart-items { flex:1; overflow-y:auto; padding:16px 0; }
+    .cart-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #eee; font-size:0.88rem; }
   </style>
 </head>
 <body>
+  <div class="setup-bar" id="setupBar">
+    <span>Chọn đúng 10 ảnh của bạn (theo thứ tự 1 → 10) hoặc chọn từng mẫu rồi xuất file:</span>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input type="file" id="multiInput" accept="image/*" multiple style="display:none" onchange="loadMulti(event)">
+      <input type="file" id="singleInput" accept="image/*" style="display:none" onchange="loadSingle(event)">
+      <button onclick="document.getElementById('multiInput').click()">Chọn cả 10 ảnh</button>
+      <button class="primary" onclick="exportHtml()">Xuất 1 file HTML gộp sẵn ảnh</button>
+    </div>
+  </div>
 
   <header>
     <div class="logo">ATELIER VOGUE</div>
-    <button class="cart-btn" onclick="toggleCart(true)">
-      Giỏ hàng <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <button class="cart-btn" onclick="toggleCart(true)">Giỏ hàng <span class="cart-count" id="cartCount">0</span></button>
   </header>
 
   <section class="hero">
-    <p class="subtitle">Runway Collection 2026</p>
-    <h1>Bộ Sưu Tập Thiết Kế Cao Cấp</h1>
-    <p class="desc">
-      Đầy đủ 10 mẫu thiết kế lần lượt từ Mẫu 01 đến Mẫu 10. Bạn có thể xem chi tiết giá từng món hoặc mua trọn bộ Full Set với giá ưu đãi.
-    </p>
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">Tất cả (10 Mẫu)</button>
-      <button class="filter-btn" onclick="filterProducts('nam', this)">Thời trang Nam</button>
-      <button class="filter-btn" onclick="filterProducts('nu', this)">Thời trang Nữ</button>
-      <button class="filter-btn" onclick="filterProducts('runway', this)">Runway Đặc Biệt</button>
-    </div>
+    <h1>Bộ Sưu Tập Runway 1–10</h1>
+    <p>Hiển thị lần lượt 10 mẫu thiết kế kèm giá niêm yết chi tiết.</p>
   </section>
 
   <main class="container">
-    <div class="grid" id="productGrid"></div>
+    <div class="grid" id="grid"></div>
   </main>
 
-  <!-- Modal Chi tiết từng món -->
-  <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">&times;</button>
-      <h2 id="modalTitle">Chi tiết sản phẩm</h2>
-      <ul class="item-list" id="modalItems"></ul>
-      <div class="price-row">
-        <span class="price-label">Giá Combo Full Set:</span>
-        <span class="price-value" id="modalComboPrice"></span>
-      </div>
-      <button class="checkout-btn" id="modalAddSetBtn">Thêm Full Set vào giỏ</button>
-    </div>
-  </div>
-
-  <!-- Cart Drawer -->
   <div class="cart-overlay" id="cartDrawer" onclick="if(event.target===this) toggleCart(false)">
     <div class="cart-drawer">
-      <div class="cart-header">
-        <h3>Giỏ hàng của bạn</h3>
-        <button class="modal-close" style="position:static" onclick="toggleCart(false)">&times;</button>
+      <div style="display:flex; justify-content:space-between; border-bottom:1px solid #eee; padding-bottom:12px;">
+        <h3>Giỏ hàng</h3>
+        <button onclick="toggleCart(false)" style="border:none; background:none; font-size:1.4rem; cursor:pointer;">&times;</button>
       </div>
-      <div class="cart-items" id="cartItems">
-        <p style="color:#888; text-align:center; margin-top:40px;">Giỏ hàng đang trống.</p>
-      </div>
-      <div class="cart-footer">
-        <div class="cart-total">
-          <span>Tổng cộng:</span>
-          <span id="cartTotal">0₫</span>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="border-top:1px solid #eee; padding-top:14px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:12px;">
+          <span>Tổng cộng:</span><span id="cartTotal">0₫</span>
         </div>
-        <button class="checkout-btn" onclick="checkout()">Đặt hàng ngay</button>
+        <button class="btn-add" onclick="checkout()">Đặt hàng ngay</button>
       </div>
     </div>
   </div>
 
-  <footer>
-    <p><strong>ATELIER VOGUE BOUTIQUE</strong> — Miễn phí giao hàng toàn quốc đơn từ 3.000.000₫ | Hỗ trợ chỉnh sửa số đo &amp; đổi size trong 7 ngày.</p>
-  </footer>
+  <script id="appData">
+    const isExported = false;
+    const products = [
+      { id: 1, look: "MẪU 01", title: "Set Đồ Thư Viện Cổ Điển", desc: "Áo khoác dạ Tweed đen kẻ ô, sơ mi xanh nhạt, quần âu đen, giày da rắn.", image: "images/1.jpg", price: 9500000 },
+      { id: 2, look: "MẪU 02", title: "Bộ Suit Nhung Đỏ Rượu Đính Đá", desc: "Suit nhung burgundy đính hạt lấp lánh, sơ mi lụa cam san hô, kính gọng đen.", image: "images/2.jpg", price: 14500000 },
+      { id: 3, look: "MẪU 03", title: "Bộ Suit Cổ Tàu Xám Ghi", desc: "Áo vest cổ tàu 4 cúc vải len dệt xám kèm khăn túi xanh rêu, quần tây xám.", image: "images/3.jpg", price: 10800000 },
+      { id: 4, look: "MẪU 04", title: "Bộ Suit Đỏ Đô Thêu Vai", desc: "Blazer đỏ đô thêu cầu vai, sơ mi trắng viền họa tiết, quần đỏ & clutch đen.", image: "images/4.jpg", price: 13500000 },
+      { id: 5, look: "MẪU 05", title: "Áo Măng Tô Dáng Dài Kẻ Caro", desc: "Trench coat Glen Plaid xám trắng thắt đai eo phối sơ mi xám và quần đen.", image: "images/5.jpg", price: 13600000 },
+      { id: 6, look: "MẪU 06", title: "Áo Khoác Nữ Kẻ Caro Đai Dài", desc: "Overcoat nữ họa tiết caro đen trắng kèm đai bản dài, clutch nâu & bốt cao cổ.", image: "images/6.jpg", price: 12900000 },
+      { id: 7, look: "MẪU 07", title: "Set Len Dệt Kim & Quần Suông Kẻ", desc: "Áo len dệt kim đen trắng cổ đổ, quần suông caro nâu kem & túi trống.", image: "images/7.jpg", price: 5700000 },
+      { id: 8, look: "MẪU 08", title: "Set Preppy Kenzo 1970", desc: "Áo khoác Varsity đen tay xám, suit kẻ sọc dọc, cà vạt vàng & mũ nồi đen.", image: "images/8.jpg", price: 13200000 },
+      { id: 9, look: "MẪU 09", title: "Thiết Kế Phối Hoa 3D Avant-Garde", desc: "Blazer xám đính hoa hồng 3D, chân váy midi vàng kem & túi khối cầu trắng.", image: "images/9.jpg", price: 19800000 },
+      { id: 10, look: "MẪU 10", title: "Set Trình Diễn Cách Tân Thổ Cẩm", desc: "Áo choàng lệch vai thổ cẩm tua rua đỏ & quần ống loe đen xẻ tà viền đỏ.", image: "images/10.jpg", price: 7900000 }
+    ];
+  </script>
 
   <script>
-    const products = [
-      {
-        id: 1,
-        look: "MẪU 01",
-        category: "nam",
-        categoryLabel: "Nam • Smart Casual",
-        title: "Set Đồ Thư Viện Cổ Điển",
-        desc: "Áo khoác dạ Tweed kẻ ô phối sơ mi xanh nhạt và quần âu ống suông thanh lịch.",
-        image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
-        comboPrice: 9500000,
-        sizes: ["S", "M", "L", "XL"],
-        items: [
-          { name: "Áo khoác dạ Tweed đen kẻ ô trắng", price: 5800000 },
-          { name: "Áo sơ mi xanh dương nhạt", price: 1850000 },
-          { name: "Quần âu đen ống suông", price: 2400000 },
-          { name: "Thắt lưng da bò khóa vàng", price: 1200000 },
-          { name: "Giày lười họa tiết da rắn", price: 3600000 }
-        ]
-      },
-      {
-        id: 2,
-        look: "MẪU 02",
-        category: "nam",
-        categoryLabel: "Nam • Luxury Tailoring",
-        title: "Bộ Suit Nhung Đỏ Rượu Đính Đá",
-        desc: "Suit nhung sang trọng đính hạt lấp lánh li ti kết hợp áo sơ mi lụa cao cấp.",
-        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
-        comboPrice: 14500000,
-        sizes: ["M", "L", "XL"],
-        items: [
-          { name: "Bộ Suit nhung đỏ rượu đính đá", price: 12500000 },
-          { name: "Áo sơ mi lụa tơ tằm cam san hô", price: 2600000 },
-          { name: "Kính mắt gọng đen thời trang", price: 1500000 },
-          { name: "Giày tây da bóng đen mũi vuông", price: 3800000 }
-        ]
-      },
-      {
-        id: 3,
-        look: "MẪU 03",
-        category: "nam",
-        categoryLabel: "Nam • Formal Blazer",
-        title: "Bộ Suit Đỏ Đô Thêu Cầu Vai",
-        desc: "Blazer dáng chuẩn thêu họa tiết tinh xảo ở cầu vai, phối sơ mi trắng và clutch da đen.",
-        image: "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7",
-        comboPrice: 13500000,
-        sizes: ["S", "M", "L"],
-        items: [
-          { name: "Blazer đỏ đô thêu vai & Quần âu", price: 11800000 },
-          { name: "Áo sơ mi trắng viền nẹp cổ hoa văn", price: 2300000 },
-          { name: "Ví cầm tay da bê đen (Clutch)", price: 3200000 },
-          { name: "Giày lười họa tiết da rắn", price: 3600000 }
-        ]
-      },
-      {
-        id: 4,
-        look: "MẪU 04",
-        category: "nam",
-        categoryLabel: "Nam • Minimalist",
-        title: "Bộ Suit Cổ Tàu Xám Ghi",
-        desc: "Thiết kế áo vest tối giản vải len dệt phối áo trong gọn gàng và quần tây đứng dáng.",
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
-        comboPrice: 10800000,
-        sizes: ["S", "M", "L", "XL"],
-        items: [
-          { name: "Áo Vest cổ tàu xám + Khăn túi xanh rêu", price: 6900000 },
-          { name: "Áo sơ mi trắng cổ trụ", price: 1750000 },
-          { name: "Quần tây xám ghi ống đứng", price: 2650000 },
-          { name: "Giày da lộn nâu đất", price: 3400000 }
-        ]
-      },
-      {
-        id: 5,
-        look: "MẪU 05",
-        category: "nam",
-        categoryLabel: "Nam • Outerwear",
-        title: "Áo Măng Tô Dáng Dài Kẻ Caro",
-        desc: "Áo khoác dáng dài lịch lãm phối áo trong xám tro và quần âu đen dáng rộng.",
-        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800",
-        comboPrice: 13600000,
-        sizes: ["M", "L", "XL"],
-        items: [
-          { name: "Áo Trench Coat Glen Plaid xám trắng", price: 9800000 },
-          { name: "Áo sơ mi xám tro", price: 1900000 },
-          { name: "Quần âu đen dáng rộng", price: 2500000 },
-          { name: "Kính râm gọng trắng bạc", price: 1650000 }
-        ]
-      },
-      {
-        id: 6,
-        look: "MẪU 06",
-        category: "nu",
-        categoryLabel: "Nữ • Overcoat",
-        title: "Áo Khoác Nữ Kẻ Caro Đai Dài",
-        desc: "Áo khoác dạ nữ dáng dài nổi bật với phần đai thắt thanh lịch kết hợp bốt cao cổ.",
-        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=800&auto=format&fit=crop",
-        comboPrice: 12900000,
-        sizes: ["XS", "S", "M", "L"],
-        items: [
-          { name: "Áo khoác dạ nữ kẻ caro đai dài", price: 8900000 },
-          { name: "Túi xách cầm tay da nâu", price: 3400000 },
-          { name: "Bốt da cao cổ màu đen mũi vuông", price: 4500000 }
-        ]
-      },
-      {
-        id: 7,
-        look: "MẪU 07",
-        category: "nu",
-        categoryLabel: "Nữ • Street Chic",
-        title: "Set Len Dệt Kim & Quần Suông Kẻ",
-        desc: "Áo len dệt kim dày dặn kết hợp quần ống suông kẻ caro và túi đeo vai năng động.",
-        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=800&auto=format&fit=crop",
-        comboPrice: 5700000,
-        sizes: ["S", "M", "L"],
-        items: [
-          { name: "Áo len dệt kim đen trắng cổ đổ", price: 3200000 },
-          { name: "Quần ống suông kẻ caro nâu kem", price: 2850000 },
-          { name: "Túi trống đeo vai phối xám viền đỏ", price: 4200000 },
-          { name: "Giày sneaker da đen", price: 3100000 }
-        ]
-      },
-      {
-        id: 8,
-        look: "MẪU 08",
-        category: "nam",
-        categoryLabel: "Nam • Preppy Streetwear",
-        title: "Set Preppy Kenzo 1970",
-        desc: "Áo khoác bóng chày Varsity cá tính kết hợp sơ mi, quần kẻ sọc và mũ nồi đen.",
-        image: "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=800&q=80",
-        comboPrice: 13200000,
-        sizes: ["S", "M", "L", "XL"],
-        items: [
-          { name: "Áo khoác Varsity đen tay xám thêu chữ", price: 7500000 },
-          { name: "Set Sơ mi + Quần tây kẻ sọc + Cà vạt", price: 5400000 },
-          { name: "Mũ nồi dạ đen", price: 950000 },
-          { name: "Giày da đen cổ điển", price: 3200000 }
-        ]
-      },
-      {
-        id: 9,
-        look: "MẪU 09",
-        category: "runway",
-        categoryLabel: "Runway • Haute Couture",
-        title: "Thiết Kế Phối Hoa 3D Avant-Garde",
-        desc: "Trang phục trình diễn phối sắc vàng nổi bật cùng blazer đính kết 3D nghệ thuật.",
-        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=800&auto=format&fit=crop",
-        comboPrice: 19800000,
-        sizes: ["S", "M", "L"],
-        items: [
-          { name: "Blazer xám đính hoa 3D hồng phấn", price: 14500000 },
-          { name: "Chân váy midi vàng kem thêu họa tiết", price: 4200000 },
-          { name: "Áo sơ mi trắng & Cà vạt đồng bộ", price: 2100000 },
-          { name: "Túi xách da tạo hình khối cầu trắng", price: 6800000 },
-          { name: "Giày Oxford phối màu + Tất sọc", price: 3900000 }
-        ]
-      },
-      {
-        id: 10,
-        look: "MẪU 10",
-        category: "runway",
-        categoryLabel: "Runway • Ethnic Modern",
-        title: "Set Trình Diễn Cách Tân Thổ Cẩm",
-        desc: "Thiết kế cảm hứng truyền thống kết hợp chi tiết dệt thổ cẩm sắc đỏ và phom dáng hiện đại.",
-        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1920&q=80",
-        comboPrice: 7900000,
-        sizes: ["S", "M", "L", "XL"],
-        items: [
-          { name: "Áo choàng lệch vai thổ cẩm tua rua đỏ", price: 4800000 },
-          { name: "Quần ống loe đen xẻ tà viền đỏ", price: 3500000 },
-          { name: "Bốt da đen mũi nhọn", price: 3700000 }
-        ]
-      }
-    ];
-
-    let selectedSizes = {};
-    products.forEach(p => selectedSizes[p.id] = p.sizes[0]);
-
     let cart = [];
-    let currentFilter = 'all';
+    let activeId = null;
+    const fmt = n => n.toLocaleString('vi-VN') + '₫';
 
-    const formatVND = (num) => num.toLocaleString('vi-VN') + '₫';
-
-    function renderProducts(filter = currentFilter) {
-      currentFilter = filter;
-      const grid = document.getElementById('productGrid');
-      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
-
-      grid.innerHTML = filtered.map(p => `
+    function render() {
+      document.getElementById('grid').innerHTML = products.map(p => `
         <div class="card">
           <div class="img-box">
-            <img src="${p.image}" alt="${p.title}" loading="lazy" />
-            <div class="look-badge">${p.look}</div>
+            <img src="${p.image}" alt="${p.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="img-fallback"><strong>${p.look}</strong><small>Đặt ảnh vào ${p.image}<br>hoặc bấm Chọn ảnh</small></div>
+            <div class="badge">${p.look}</div>
+            ${!isExported ? `<button class="pick-btn" onclick="pickOne(${p.id})">Chọn ảnh</button>` : ''}
           </div>
           <div class="card-body">
-            <div class="card-category">${p.categoryLabel}</div>
             <h3 class="card-title">${p.title}</h3>
             <p class="card-desc">${p.desc}</p>
-            <div class="price-row">
-              <span class="price-label">Giá Full Set:</span>
-              <span class="price-value">${formatVND(p.comboPrice)}</span>
-            </div>
-            <div class="size-row">
-              ${p.sizes.map(sz => `
-                <button class="size-opt ${selectedSizes[p.id] === sz ? 'selected' : ''}"
-                  onclick="selectSize(${p.id}, '${sz}', this)">${sz}</button>
-              `).join('')}
-            </div>
-            <div class="btn-group">
-              <button class="btn-detail" onclick="openModal(${p.id})">Giá từng món</button>
-              <button class="btn-add" onclick="addSetToCart(${p.id})">Mua Full Set</button>
-            </div>
+            <div class="price-row"><span>Giá trọn bộ:</span><span class="price-val">${fmt(p.price)}</span></div>
+            <button class="btn-add" onclick="addCart(${p.id})">Thêm vào giỏ hàng</button>
           </div>
         </div>
       `).join('');
     }
 
-    function filterProducts(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts(cat);
+    const toBase64 = f => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+
+    async function loadMulti(e) {
+      const files = Array.from(e.target.files).sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+      for (let i = 0; i < Math.min(files.length, products.length); i++) {
+        products[i].image = await toBase64(files[i]);
+      }
+      render();
     }
 
-    function selectSize(id, size, btn) {
-      selectedSizes[id] = size;
-      const siblings = btn.parentElement.querySelectorAll('.size-opt');
-      siblings.forEach(s => s.classList.remove('selected'));
-      btn.classList.add('selected');
+    function pickOne(id) { activeId = id; document.getElementById('singleInput').click(); }
+
+    async function loadSingle(e) {
+      const f = e.target.files[0];
+      if (!f || !activeId) return;
+      products.find(p => p.id === activeId).image = await toBase64(f);
+      render();
     }
 
-    function openModal(id) {
-      const p = products.find(item => item.id === id);
-      document.getElementById('modalTitle').textContent = `${p.look}: ${p.title}`;
-      document.getElementById('modalComboPrice').textContent = formatVND(p.comboPrice);
-
-      document.getElementById('modalItems').innerHTML = p.items.map((it, idx) => `
-        <li>
-          <span>${it.name}</span>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <strong>${formatVND(it.price)}</strong>
-            <button onclick="addItemToCart(${p.id}, ${idx})">+ Thêm</button>
-          </div>
-        </li>
-      `).join('');
-
-      document.getElementById('modalAddSetBtn').onclick = () => {
-        addSetToCart(p.id);
-        closeModal();
-      };
-
-      document.getElementById('detailModal').classList.add('open');
+    function exportHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#setupBar')?.remove();
+      clone.querySelector('#grid').innerHTML = '';
+      clone.querySelector('#appData').textContent = `\nconst isExported = true;\nconst products = ${JSON.stringify(products).replace(/<\/script>/gi, '<\\/script>')};\n`;
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], {type:'text/html;charset=utf-8'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index-hoan-chinh.html';
+      a.click();
     }
 
-    function closeModal() {
-      document.getElementById('detailModal').classList.remove('open');
-    }
-
-    function addSetToCart(id) {
-      const p = products.find(item => item.id === id);
-      const size = selectedSizes[id];
-      addToCart(`set-${id}-${size}`, `${p.look} - Full Set: ${p.title}`, size, p.comboPrice);
-    }
-
-    function addItemToCart(productId, itemIdx) {
-      const p = products.find(item => item.id === productId);
-      const item = p.items[itemIdx];
-      const size = selectedSizes[productId];
-      addToCart(`item-${productId}-${itemIdx}-${size}`, `${p.look} - ${item.name}`, size, item.price);
-    }
-
-    function addToCart(key, name, size, price) {
-      const existing = cart.find(c => c.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, name, size, price, qty: 1 });
-      updateCartUI();
+    function addCart(id) {
+      const p = products.find(x => x.id === id);
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty++; else cart.push({...p, qty:1});
+      updateCart();
       toggleCart(true);
     }
 
-    function changeQty(key, delta) {
-      const item = cart.find(c => c.key === key);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
-      updateCartUI();
+    function updateCart() {
+      document.getElementById('cartCount').textContent = cart.reduce((s,i) => s+i.qty, 0);
+      document.getElementById('cartTotal').textContent = fmt(cart.reduce((s,i) => s+i.price*i.qty, 0));
+      document.getElementById('cartItems').innerHTML = cart.length
+        ? cart.map(c => `<div class="cart-item"><div><b>${c.look}</b>: ${c.title}<br><small>${fmt(c.price)} x ${c.qty}</small></div></div>`).join('')
+        : '<p style="color:#888;text-align:center;margin-top:30px;">Giỏ hàng trống</p>';
     }
 
-    function updateCartUI() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      document.getElementById('cartCount').textContent = count;
-      document.getElementById('cartTotal').textContent = formatVND(total);
-
-      const container = document.getElementById('cartItems');
-      if (cart.length === 0) {
-        container.innerHTML = '<p style="color:#888; text-align:center; margin-top:40px;">Giỏ hàng đang trống.</p>';
-        return;
-      }
-
-      container.innerHTML = cart.map(c => `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <h4>${c.name}</h4>
-            <p>Size: ${c.size} • ${formatVND(c.price)}</p>
-          </div>
-          <div class="cart-qty">
-            <button onclick="changeQty('${c.key}', -1)">-</button>
-            <span>${c.qty}</span>
-            <button onclick="changeQty('${c.key}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('open', open);
-    }
-
+    function toggleCart(open) { document.getElementById('cartDrawer').classList.toggle('open', open); }
     function checkout() {
-      if (cart.length === 0) {
-        alert('Giỏ hàng của bạn đang trống!');
-        return;
-      }
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      alert(`Đặt hàng thành công!\nTổng thanh toán: ${formatVND(total)}\nShop sẽ liên hệ xác nhận size và giao hàng trong ít phút.`);
-      cart = [];
-      updateCartUI();
-      toggleCart(false);
+      if (!cart.length) return alert('Giỏ hàng trống!');
+      alert('Đặt hàng thành công!'); cart = []; updateCart(); toggleCart(false);
     }
-
-    renderProducts();
+    render();
   </script>
 </body>
 </html>
